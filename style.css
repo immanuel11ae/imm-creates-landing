@@ -215,3 +215,40 @@ main, header, footer {
   border: 1px solid rgba(77,142,255,0.3) !important;
   font-weight: 700;
 }
+
+/* Pasangan tombol CTA (Home): meniru tombol kartu di halaman Layanan.
+   Tombol yang di-hover/fokus/ditekan jadi oranye (aktif), tombol satunya jadi abu (non-aktif).
+   Tanpa hover: tombol utama oranye, tombol kedua abu. Ukuran tombol tetap sama di semua keadaan. */
+.cta-pair .btn-3d {
+  border-top: 1px solid transparent;
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+}
+.cta-pair .btn-3d:hover,
+.cta-pair .btn-3d:focus-visible,
+.cta-pair .btn-3d:active {
+  background: #c04f00;
+  color: #ffffff;
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: #823400;
+  box-shadow: 0 4px 20px rgba(236, 106, 6, 0.25);
+}
+.cta-pair:has(.btn-3d:hover) .btn-3d:not(:hover),
+.cta-pair:has(.btn-3d:focus-visible) .btn-3d:not(:focus-visible),
+.cta-pair:has(.btn-3d:active) .btn-3d:not(:active) {
+  background: rgba(255, 255, 255, 0.04);
+  color: #F8FAFC;
+  border-top-color: rgba(255, 255, 255, 0.15);
+  border-left-color: rgba(255, 255, 255, 0.15);
+  border-right-color: rgba(255, 255, 255, 0.15);
+  border-bottom-color: rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+/* Tanpa hover: tombol kedua (non-aktif) tampil abu, sama seperti kartu non-aktif di Layanan */
+.cta-pair .btn-secondary-3d {
+  border-top-color: rgba(255, 255, 255, 0.15);
+  border-left-color: rgba(255, 255, 255, 0.15);
+  border-right-color: rgba(255, 255, 255, 0.15);
+}
