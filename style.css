@@ -121,9 +121,12 @@ h1, h2, h3, h4, h5, h6 {
   text-shadow: 0 0 20px rgba(173, 198, 255, 0.5);
 }
 
+/* Nama kelas dipertahankan agar semua halaman yang memakainya ikut berubah.
+   Warna sekarang cyan (senada wave), bukan ungu. */
 .text-gradient-purple-blue {
-  background: linear-gradient(135deg, #adc6ff 0%, #d0bcff 50%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #a5f3fc 0%, #22d3ee 55%, #06b6d4 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -202,7 +205,7 @@ main, header, footer {
 
 .nav-link-active {
   color: #ffffff !important;
-  background: linear-gradient(90deg, rgba(77,142,255,0.25), rgba(87,27,193,0.25));
+  background: linear-gradient(90deg, rgba(77,142,255,0.25), rgba(34,211,238,0.2));
   border: 1px solid rgba(77,142,255,0.5) !important;
 }
 

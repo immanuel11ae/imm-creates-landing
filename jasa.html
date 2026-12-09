@@ -23,7 +23,7 @@
     --paper-dim:#33475A;
     --amber:#C46A1F;
     --teal:#0E7C8C;
-    --purple: #a855f7;
+    --purple: #22d3ee;
     --cyan: #06b6d4;
     --line: rgba(21,42,61,0.12);
     --line-strong: rgba(21,42,61,0.24);
@@ -187,7 +187,7 @@
   .blob{position:absolute; border-radius:50%; filter:blur(110px); will-change:transform; opacity: 0.6;}
   .blob-1{
     width:42vw; height:42vw; top:-8%; left:-10%;
-    background:radial-gradient(circle, rgba(168, 85, 247, 0.25), transparent 70%);
+    background:radial-gradient(circle, rgba(34, 211, 238, 0.25), transparent 70%);
     animation:driftA 26s ease-in-out infinite alternate;
   }
   .blob-2{
@@ -240,7 +240,7 @@
   .cursor-glow{
     position:fixed; top:0; left:0; width:560px; height:560px;
     pointer-events:none; z-index:-1; opacity:0;
-    background:radial-gradient(circle, rgba(168, 85, 247, 0.12), rgba(6, 182, 212, 0.08) 45%, transparent 70%);
+    background:radial-gradient(circle, rgba(34, 211, 238, 0.12), rgba(6, 182, 212, 0.08) 45%, transparent 70%);
     filter:blur(30px);
     transform:translate(-50%,-50%) scale(1);
     transition:opacity .5s ease, transform .6s ease;
@@ -780,7 +780,7 @@
 
       uniforms = {
         uTime:   { value: 0 },
-        uColorA: { value: new THREE.Color(0xa855f7) }, // purple
+        uColorA: { value: new THREE.Color(0x22d3ee) }, // purple
         uColorB: { value: new THREE.Color(0x06b6d4) }, // cyan
         uOpacity:{ value: 0.8 }
       };
