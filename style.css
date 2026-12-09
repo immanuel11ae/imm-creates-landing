@@ -216,14 +216,23 @@ main, header, footer {
   font-weight: 700;
 }
 
-/* Pasangan tombol CTA (Home): meniru tombol kartu di halaman Layanan.
-   Tombol yang di-hover/fokus/ditekan jadi oranye (aktif), tombol satunya jadi abu (non-aktif).
-   Tanpa hover: tombol utama oranye, tombol kedua abu. Ukuran tombol tetap sama di semua keadaan. */
+/* Pasangan tombol CTA (Home): meniru kartu paket di halaman Layanan.
+   Hover/fokus/sentuh: tombol itu terangkat, menyala oranye (aktif); tombol satunya meredup dan abu (non-aktif).
+   Tanpa hover: tombol utama oranye, tombol kedua abu. Lebar tombol selalu tetap. */
 .cta-pair .btn-3d {
   border-top: 1px solid transparent;
   border-left: 1px solid transparent;
   border-right: 1px solid transparent;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease,
+              background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease,
+              opacity 0.35s ease, filter 0.35s ease;
 }
+.cta-pair .btn-secondary-3d {
+  border-top-color: rgba(255, 255, 255, 0.15);
+  border-left-color: rgba(255, 255, 255, 0.15);
+  border-right-color: rgba(255, 255, 255, 0.15);
+}
+/* Tombol aktif (di-hover / fokus keyboard / ditekan) */
 .cta-pair .btn-3d:hover,
 .cta-pair .btn-3d:focus-visible,
 .cta-pair .btn-3d:active {
@@ -233,8 +242,15 @@ main, header, footer {
   border-left-color: transparent;
   border-right-color: transparent;
   border-bottom-color: #823400;
-  box-shadow: 0 4px 20px rgba(236, 106, 6, 0.25);
+  box-shadow: 0 14px 30px rgba(236, 106, 6, 0.4), 0 0 0 1px rgba(236, 106, 6, 0.25);
+  transform: translateY(-6px) scale(1.04);
+  filter: none;
+  z-index: 5;
 }
+.cta-pair .btn-3d:active {
+  transform: translateY(-2px) scale(1.01);
+}
+/* Tombol lain saat salah satunya aktif: redup, abu, sedikit mengecil */
 .cta-pair:has(.btn-3d:hover) .btn-3d:not(:hover),
 .cta-pair:has(.btn-3d:focus-visible) .btn-3d:not(:focus-visible),
 .cta-pair:has(.btn-3d:active) .btn-3d:not(:active) {
@@ -245,10 +261,7 @@ main, header, footer {
   border-right-color: rgba(255, 255, 255, 0.15);
   border-bottom-color: rgba(255, 255, 255, 0.25);
   box-shadow: none;
-}
-/* Tanpa hover: tombol kedua (non-aktif) tampil abu, sama seperti kartu non-aktif di Layanan */
-.cta-pair .btn-secondary-3d {
-  border-top-color: rgba(255, 255, 255, 0.15);
-  border-left-color: rgba(255, 255, 255, 0.15);
-  border-right-color: rgba(255, 255, 255, 0.15);
+  opacity: 0.5;
+  filter: saturate(0.6);
+  transform: translateY(0) scale(0.98);
 }
