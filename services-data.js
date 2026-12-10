@@ -59,7 +59,7 @@ var SERVICE_PACKAGES = [
     popular: false,
     features: [
       { text: 'Input & Setup Katalog Produk (Hingga 50 Produk Awal Diinputkan)', included: true, highlight: true },
-      { text: 'Reskin Tampilan Sesuai Warna, Logo & Brand Identity', included: true, highlight: true },
+      { text: 'Penyesuaian Tampilan Sesuai Warna, Logo & Identitas Brand', included: true, highlight: true },
       { text: 'Sistem Keranjang Belanja & Checkout WhatsApp Otomatis', included: true, highlight: true },
       { text: 'Gratis Domain .com + SSL & Hosting Server Aktif 1 Tahun', included: true, highlight: true }
     ],
