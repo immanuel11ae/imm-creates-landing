@@ -24,7 +24,6 @@
   "image": "https://immcreates.my.id/logo-navbar-fixed.webp",
   "url": "https://immcreates.my.id/",
   "telephone": "+6287888865680",
-  "priceRange": "Rp999.000 - Rp10.000.000",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Surabaya",
@@ -190,6 +189,7 @@ src="https://www.facebook.com/tr?id=1362691699361504&ev=PageView&noscript=1"
     <div>
       <span class="text-xs font-bold tracking-wider uppercase block mb-1" style="color:#ffb690;font-family:'Outfit',sans-serif;">Contoh Proyek</span>
       <h2 class="text-2xl sm:text-3xl font-bold text-white" style="font-family:'Outfit',sans-serif;">Contoh Video UGC & Spec Ads</h2>
+      <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed mt-2 max-w-3xl">Semua video di bawah dibuat dengan AI sebagai contoh gaya produksi (spec ad). Merek, produk, atau lokasi yang tampil tidak berafiliasi dengan imm.creates dan bukan klien.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="video-grid"></div>
@@ -281,6 +281,7 @@ grid.innerHTML = UGC_VIDEOS.map(function (v, i) {
     '<div class="p-5 flex flex-col flex-grow gap-3">' +
       '<h3 class="text-sm font-bold text-white leading-snug" style="font-family:\'Outfit\',sans-serif;">' + v.title + '</h3>' +
       '<p class="text-[11px] text-[#94A3B8]">' + v.desc + '</p>' +
+      '<p class="text-[10px] text-[#8c909f] leading-snug">Video buatan AI (spec ad). Tidak berafiliasi dengan merek yang tampil.</p>' +
       '<a href="https://wa.me/6287888865680?text=' + waMsg + '" target="_blank" rel="noopener noreferrer" class="btn-3d btn-secondary-3d w-full py-2 rounded-lg text-xs font-bold text-center flex items-center justify-center gap-1.5 mt-auto">' +
         '<i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Order Konsep Ini</span>' +
       '</a>' +
@@ -292,7 +293,7 @@ function playUgcVideo(i) {
   var frame = document.getElementById('ugc-frame-' + i);
   var id = UGC_VIDEOS[i].youtubeId;
   frame.innerHTML =
-    '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0" ' +
+    '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&loop=1&playlist=' + id + '" ' +
     'title="' + UGC_VIDEOS[i].title + '" frameborder="0" ' +
     'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
   if (window.pauseWaveBackground) window.pauseWaveBackground();
