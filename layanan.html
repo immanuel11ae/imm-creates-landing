@@ -294,6 +294,21 @@ src="https://www.facebook.com/tr?id=1362691699361504&ev=PageView&noscript=1"
           </tr>
         </thead>
         <tbody class="divide-y divide-white/5">
+          <!-- Harga & "cocok untuk" ditulis statis agar terbaca Google. Ubah juga di services-data.js bila harga berubah. -->
+          <tr>
+            <td class="p-4 font-semibold text-white">Harga</td>
+            <td class="p-4">Rp999.000</td>
+            <td class="p-4 font-bold" style="color:#adc6ff;">Rp1.850.000</td>
+            <td class="p-4">Rp4.000.000</td>
+            <td class="p-4">Sesuai brief</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-semibold text-white">Cocok untuk</td>
+            <td class="p-4">Satu produk / iklan</td>
+            <td class="p-4 font-bold" style="color:#adc6ff;">Profil usaha multi-halaman</td>
+            <td class="p-4">Katalog banyak produk</td>
+            <td class="p-4">Sistem khusus (login, dasbor)</td>
+          </tr>
           <tr>
             <td class="p-4 font-semibold text-white">Jumlah Halaman</td>
             <td class="p-4">1 Halaman Panjang</td>
@@ -337,16 +352,16 @@ src="https://www.facebook.com/tr?id=1362691699361504&ev=PageView&noscript=1"
             <td class="p-4" style="color:#adc6ff;">✓ Sesuai kebutuhan</td>
           </tr>
           <tr>
-            <td class="p-4 font-semibold text-white">Garansi & Maintenance</td>
+            <td class="p-4 font-semibold text-white">Garansi Perbaikan Error</td>
             <td class="p-4">30 Hari</td>
-            <td class="p-4 font-bold" style="color:#adc6ff;">60 Hari</td>
-            <td class="p-4">90 Hari</td>
+            <td class="p-4 font-bold" style="color:#adc6ff;">30 Hari</td>
+            <td class="p-4">60 Hari</td>
             <td class="p-4">6 Bulan Prioritas</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="text-[11px] text-[#8c909f] leading-relaxed">Catatan: paket sudah termasuk copywriting untuk halaman di dalam paket dan SEO on-page dasar (judul, deskripsi, struktur heading). Copywriting lanjutan, schema JSON-LD, riset kata kunci, dan setup Google Search Console tersedia sebagai add-on di kalkulator.</p>
+    <p class="text-[11px] text-[#8c909f] leading-relaxed">Catatan: paket sudah termasuk copywriting untuk halaman di dalam paket dan SEO on-page dasar (judul, deskripsi, struktur heading). Copywriting lanjutan, schema JSON-LD, riset kata kunci, dan setup Google Search Console tersedia sebagai add-on di kalkulator. Garansi mencakup perbaikan error pada fitur yang sudah dikerjakan; pembaruan konten rutin tersedia lewat add-on Maintenance.</p>
     <div class="flex items-center justify-center gap-1.5 text-[11px] text-[#8c909f] sm:hidden">
       <i data-lucide="move-horizontal" class="w-3.5 h-3.5"></i>
       <span>Geser tabel ke kanan untuk lihat paket lainnya</span>
@@ -364,7 +379,7 @@ src="https://www.facebook.com/tr?id=1362691699361504&ev=PageView&noscript=1"
           <span style="color:#ec6a06;">imm</span><span style="color:#adc6ff;">.creates</span>
         </span>
         <p class="text-sm text-[#94A3B8] leading-relaxed max-w-sm">
-          Jasa pembuatan landing page & company profile custom di Surabaya, fokus mendatangkan konversi penjualan sejak hari pertama live.
+          Jasa pembuatan landing page & company profile custom di Surabaya, dikerjakan langsung dari brief sampai live.
         </p>
       </div>
       <div class="flex flex-col gap-2 text-sm text-[#94A3B8]">
@@ -454,6 +469,7 @@ function renderPackageGrid() {
         '<div class="flex flex-col gap-1 mb-4">' +
           '<h2 class="text-xl font-bold text-white" style="font-family:\'Outfit\',sans-serif;">' + pkg.name + '</h2>' +
           '<p class="text-xs text-[#94A3B8] min-h-[32px]">' + pkg.tagline + '</p>' +
+          (pkg.bestFor ? '<p class="text-[11px] text-[#8c909f] leading-snug mt-1"><span class="font-semibold text-[#c2c6d6]">Cocok untuk:</span> ' + pkg.bestFor + '</p>' : '') +
         '</div>' +
         '<div class="py-4 border-y border-white/10 flex flex-col gap-1">' + priceBlock + '</div>' +
         '<div class="py-4 flex flex-col gap-2.5">' +
