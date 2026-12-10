@@ -6,6 +6,24 @@
   'use strict';
 
   var COLORS = ['#22d3ee', '#f97316', '#67e8f9']; // ganti di sini jika ingin palet lain
+
+  // Kekuatan garis (0 = hilang, 1 = pekat). Turunkan jika garis masih mengganggu teks.
+  var LINE_ALPHA = { desktop: 0.42, eco: 0.34 };
+  var GLOW_ALPHA = 0.06;
+
+  // Kontrol jeda dari luar (dipakai ai-ugc.html saat video diputar).
+  // Dibuat sebelum cek host supaya pemanggilnya tidak pernah menemui fungsi kosong.
+  var paused = false;
+  var controllers = [];
+  window.pauseWaveBackground = function () {
+    paused = true;
+    for (var i = 0; i < controllers.length; i++) controllers[i].stop();
+  };
+  window.resumeWaveBackground = function () {
+    paused = false;
+    for (var i = 0; i < controllers.length; i++) controllers[i].start();
+  };
+
   var hosts = document.querySelectorAll('.wave-bg-host');
   if (!hosts.length) return;
 
@@ -14,8 +32,8 @@
   function isEco() { return window.innerWidth < 768; }
   function cfg() {
     return isEco()
-      ? { n: 3, step: 14, dpr: 1, fps: 24 }
-      : { n: 4, step: 6, dpr: Math.min(window.devicePixelRatio || 1, 1.5), fps: 40 };
+      ? { n: 3, step: 14, dpr: 1, fps: 24, alpha: LINE_ALPHA.eco }
+      : { n: 4, step: 6, dpr: Math.min(window.devicePixelRatio || 1, 1.5), fps: 40, alpha: LINE_ALPHA.desktop };
   }
 
   function init(host) {
@@ -58,8 +76,8 @@
           if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.strokeStyle = COLORS[i % COLORS.length];
-        ctx.lineWidth = 7;   ctx.globalAlpha = 0.1;  ctx.stroke(); // efek cahaya tanpa blur
-        ctx.lineWidth = 1.8; ctx.globalAlpha = 0.85; ctx.stroke();
+        ctx.lineWidth = 7;   ctx.globalAlpha = GLOW_ALPHA; ctx.stroke(); // efek cahaya tanpa blur
+        ctx.lineWidth = 1.8; ctx.globalAlpha = c.alpha;    ctx.stroke();
       }
       ctx.globalAlpha = 1;
     }
@@ -70,7 +88,7 @@
       last = ts;
       draw(ts);
     }
-    function start() { if (!raf && !reduce && visible && !document.hidden) raf = requestAnimationFrame(loop); }
+    function start() { if (!raf && !paused && !reduce && visible && !document.hidden) raf = requestAnimationFrame(loop); }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
     var timer;
@@ -84,6 +102,7 @@
       }).observe(host);
     }
 
+    controllers.push({ start: start, stop: stop });
     size();
     start();
   }

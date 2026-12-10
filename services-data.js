@@ -8,7 +8,6 @@ var SERVICE_PACKAGES = [
     tagline: 'Fokus 100% pada konversi penjualan & chat WhatsApp',
     badge: 'Paling Cepat Siap',
     price: 999000,
-    originalPrice: 1500000,
     duration: '3 - 4 Hari Kerja',
     minDays: 3,
     maxDays: 4,
@@ -28,9 +27,8 @@ var SERVICE_PACKAGES = [
     id: 'company-profile',
     name: 'Company Profile Bisnis PRO',
     tagline: 'Tingkatkan kredibilitas & trust brand perusahaan',
-    badge: 'Terpopuler & Recommended',
+    badge: 'Paket Rekomendasi',
     price: 1850000,
-    originalPrice: 2800000,
     duration: '5 - 7 Hari Kerja',
     minDays: 5,
     maxDays: 7,
@@ -38,7 +36,7 @@ var SERVICE_PACKAGES = [
     features: [
       { text: 'Hingga 5 Halaman Custom (Home, About, Layanan, Portofolio, Kontak)', included: true, highlight: true },
       { text: 'Desain UI/UX Eksklusif sesuai Brand Identity', included: true, highlight: true },
-      { text: 'Struktur SEO On-Page Lengkap untuk Google Rank', included: true, highlight: true },
+      { text: 'Struktur SEO On-Page Dasar (judul, deskripsi, struktur heading)', included: true, highlight: true },
       { text: 'Gratis Domain .com (1 Tahun) + SSL & Hosting', included: true, highlight: true },
       { text: 'Katalog Layanan & Showcase Galeri Dinamis', included: true },
       { text: 'Formulir Kontak & Permintaan Penawaran Terhubung ke Email/WA', included: true },
@@ -52,7 +50,6 @@ var SERVICE_PACKAGES = [
     tagline: 'Katalog produk modern dengan alur belanja anti-ribet, dibangun di atas sistem teruji',
     badge: 'Fitur Paling Lengkap',
     price: 4000000,
-    originalPrice: 10000000,
     duration: '6 - 9 Hari Kerja',
     minDays: 6,
     maxDays: 9,
@@ -63,7 +60,7 @@ var SERVICE_PACKAGES = [
       { text: 'Sistem Keranjang Belanja & Checkout WhatsApp Otomatis', included: true, highlight: true },
       { text: 'Gratis Domain .com + SSL & Hosting Server Aktif 1 Tahun', included: true, highlight: true }
     ],
-    note: 'Butuh pembayaran otomatis (QRIS/VA/E-Wallet) atau panel admin kelola stok? Tambah sesuai kebutuhanmu di kalkulator di bawah — masih jauh lebih hemat dari harga pasar toko online serupa (Rp10–20jt).'
+    note: 'Butuh pembayaran otomatis (QRIS/VA/E-Wallet) atau panel admin kelola stok? Tambah sesuai kebutuhanmu di kalkulator di bawah.'
   },
   {
     id: 'custom-webapp',
@@ -93,7 +90,7 @@ var SERVICE_ADDONS = [
     minDays: 3,
     maxDays: 5,
     addsToTimeline: true,
-    timelineNote: 'Belum termasuk waktu approval akun merchant dari Midtrans/Xendit (biasanya 1-3 hari kerja tambahan, di luar kendali kami)'
+    timelineNote: 'Belum termasuk waktu approval akun merchant dari Midtrans/Xendit (biasanya 1-3 hari kerja tambahan, di luar kendali saya)'
   },
   {
     id: 'addon-shipping-calculator',
@@ -133,9 +130,9 @@ var SERVICE_ADDONS = [
   },
   {
     id: 'addon-copywriting',
-    name: 'Copywriting Persuasif & Storytelling Brand',
+    name: 'Copywriting Lanjutan & Storytelling Brand',
     price: 350000,
-    description: 'Penulisan headline, deskripsi produk, benefit points, dan CTA persuasif oleh copywriter profesional.',
+    description: 'Penulisan di luar cakupan paket: deskripsi untuk banyak produk, artikel/blog, atau storytelling brand yang lebih panjang. Copywriting dasar untuk halaman di dalam paket sudah termasuk.',
     minDays: 1,
     maxDays: 2,
     addsToTimeline: true
@@ -153,7 +150,7 @@ var SERVICE_ADDONS = [
     id: 'addon-seo-pro',
     name: 'Paket SEO Pro & Google Search Console Setup',
     price: 400000,
-    description: 'Riset kata kunci lokal, metadata schema JSON-LD, sitemap indexing, dan setup Google Profil Bisnis.',
+    description: 'Tambahan di luar SEO on-page dasar: riset kata kunci lokal, schema JSON-LD, sitemap, serta setup Google Search Console dan Google Profil Bisnis.',
     minDays: 1,
     maxDays: 2,
     addsToTimeline: true
@@ -162,7 +159,7 @@ var SERVICE_ADDONS = [
     id: 'addon-maintenance',
     name: 'Maintenance Bulanan & Update Konten (3 Bulan)',
     price: 450000,
-    description: 'Backup rutin mingguan, update plugin & keamanan, serta pergantian teks/foto banner hingga 4x per bulan.',
+    description: 'Backup rutin mingguan, pemeriksaan keamanan dasar, serta pergantian teks/foto banner hingga 4x per bulan.',
     minDays: 0,
     maxDays: 0,
     addsToTimeline: false

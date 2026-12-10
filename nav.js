@@ -1,5 +1,14 @@
 // imm.creates — shared navbar behavior (scroll shadow + mobile drawer)
 (function () {
+  // Pelacak event (klik WhatsApp, pilih paket, dsb.) dimuat dari tracking.js
+  if (!window.__immTrackingLoading) {
+    window.__immTrackingLoading = true;
+    var trackingScript = document.createElement('script');
+    trackingScript.src = 'tracking.js';
+    trackingScript.async = true;
+    document.head.appendChild(trackingScript);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var headerBar = document.getElementById('site-navbar-bar');
     var menuBtn = document.getElementById('mobile-menu-btn');
